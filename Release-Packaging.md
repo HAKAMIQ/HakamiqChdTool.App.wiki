@@ -1,8 +1,12 @@
 This page explains what should be included in an end-user release package for Hakamiq CHD Tool.
 
-Hakamiq CHD Tool releases should be distributed as clean Windows x64 desktop application packages.
+This page describes the downloadable end-user release package, not the public source repository.
+
+The GitHub repository may contain source code, scripts, workflows, and developer documentation. The end-user release package should contain only the files required to run the application.
 
 ## Release goal
+
+Hakamiq CHD Tool releases should be distributed as clean Windows x64 desktop application packages.
 
 The release package should contain only the files required to run the application as an end user.
 
@@ -44,7 +48,7 @@ The end-user package should not include:
 
 The following folders are development or build artifacts and should not be shipped directly unless they are part of the final published output:
 
-```text id="efdb46"
+```text
 bin
 obj
 Release
@@ -80,13 +84,13 @@ Users should not need to install development tools, clone the repository, or run
 
 Users may extract the release to a normal folder such as:
 
-```text id="03ee59"
+```text
 C:\Tools\HakamiqChdTool
 ```
 
 Users should avoid restricted locations such as:
 
-```text id="96d8fc"
+```text
 C:\Program Files
 C:\Windows
 ```

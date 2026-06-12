@@ -1,5 +1,3 @@
-# PS3 Experimental Support
-
 Sony PlayStation 3 support in Hakamiq CHD Tool is experimental.
 
 This page explains what the tool may detect, what it may refuse, and why PS3 handling is intentionally conservative.

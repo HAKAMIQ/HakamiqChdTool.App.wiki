@@ -1,5 +1,3 @@
-# Troubleshooting
-
 This page lists common issues and safe checks for Hakamiq CHD Tool.
 
 ## The application does not start

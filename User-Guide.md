@@ -1,5 +1,3 @@
-# User Guide
-
 This guide explains the basic workflow for using Hakamiq CHD Tool.
 
 Hakamiq CHD Tool is designed to help users prepare, review, and convert supported disc image inputs to CHD through a clear local workflow.

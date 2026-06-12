@@ -1,5 +1,3 @@
-# Installation
-
 Hakamiq CHD Tool is distributed as a Windows x64 desktop application.
 
 ## Requirements

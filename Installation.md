@@ -2,84 +2,40 @@
 
 Hakamiq CHD Tool is distributed as a Windows x64 desktop application.
 
-## Download
+## Requirements
 
-- [Releases](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases)
-- [Source code](https://github.com/HAKAMIQ/HakamiqChdTool.App)
-- [Security policy](https://github.com/HAKAMIQ/HakamiqChdTool.App/security/policy)
+* Windows 10 or Windows 11
+* x64 system
+* Local storage with enough free space for source files and CHD output
+* Permission to read the source folder and write to the output folder
 
-Download one of these packages:
+## Install
 
-* `self-contained`: recommended for most users. Includes the required runtime.
-* `runtime-required`: smaller package. Requires .NET 8 Desktop Runtime.
+1. Download the latest release package.
+2. Extract the package to a normal local folder.
+3. Run `HakamiqChdTool.App.exe`.
 
-## Install / Run
+Do not run the application directly from a compressed ZIP archive.
 
-1. Download the ZIP package.
-2. Extract the ZIP file to a normal folder, for example:
+## Recommended location
 
-```text
-C:\Tools\HakamiqChdTool
-```
-
-3. Open the extracted folder.
-4. Run:
-
-```text
-HakamiqChdTool.exe
-```
-
-## Runtime-required package
-
-If you downloaded the `runtime-required` package, install:
-
-```text
-.NET 8 Desktop Runtime
-```
-
-Then run `HakamiqChdTool.exe` again.
-
-## Recommended setup
-
-Use a normal user-accessible folder, such as:
+Use a normal folder such as:
 
 ```text
 C:\Tools\HakamiqChdTool
 ```
 
-or:
+Avoid restricted locations such as:
 
 ```text
-D:\Apps\HakamiqChdTool
+C:\Program Files
+C:\Windows
 ```
 
-Avoid running the app directly from:
+## First run
 
-* inside the ZIP file
-* protected system folders
-* temporary download preview locations
-* folders that require administrator access for normal file operations
+On first launch, review the output folder, conversion options, and queue behavior before starting a large batch.
 
-## Windows requirements
+## Notes
 
-* Windows 10 build 17763 / version 1809 or later
-* Windows 11 recommended
-* Windows x64
-* .NET 8 Desktop Runtime only if using the `runtime-required` package
-
-## First launch
-
-On first launch, the app may prepare its internal tools and settings folder.
-
-Hakamiq CHD Tool includes an embedded `chdman` runtime for normal use. You can also select an external `chdman.exe` from the app settings if needed.
-
-## Important notes
-
-* Do not run the app directly from the ZIP file.
-* Extract the package before using it.
-* Keep the app folder in a stable location.
-* The app is designed for users managing their own legally obtained disc images.
-* The app does not include games, ROMs, BIOS files, copyrighted disc images, decryption keys, firmware, Disc Keys, or Redump databases.
-* Users are responsible for processing only files they have the legal right to use.
-
-If you keep custom settings or logs, back up the app data before replacing folders.
+Hakamiq CHD Tool works locally. It does not require cloud conversion or server-side processing.

@@ -1,5 +1,3 @@
-# Supported Formats
-
 Hakamiq CHD Tool focuses on safe local CHD conversion workflows for supported disc image inputs.
 
 ## Main supported inputs

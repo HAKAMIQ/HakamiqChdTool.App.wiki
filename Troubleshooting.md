@@ -1,68 +1,45 @@
-This page lists common issues and safe checks for Hakamiq CHD Tool.
+<div dir="ltr" align="left">
 
-## The application does not start
+# Troubleshooting
 
-Check that you extracted the release package before running the application.
+## .NET Desktop Runtime message
 
-Do not run the application directly from inside a ZIP archive.
+If Windows shows "You must install .NET Desktop Runtime to run this application", there are two common causes:
 
-Use a normal local folder such as:
+1. The runtime-required build is being used without Microsoft .NET 8 Desktop Runtime installed.
+2. A build artifact such as <code>obj\...\apphost.exe</code> was started instead of the published **HakamiqChdTool.exe**.
 
-```text
-C:\Tools\HakamiqChdTool
-```
+## Fix
 
-Avoid restricted folders such as:
+Use one of these options:
 
-```text
-C:\Program Files
-C:\Windows
-```
+- Download the self-contained ZIP.
+- Or install Microsoft .NET 8 Desktop Runtime.
+- Always run **HakamiqChdTool.exe** from the extracted release folder.
+- Do not run anything from <code>obj</code> or <code>bin</code> folders.
 
-## The tool cannot read a source file
+## Correct executable
 
-Check that:
+Run **HakamiqChdTool.exe** from the extracted release folder.
 
-* The file still exists
-* The file is not locked by another program
-* The drive is connected
-* The user account has permission to read the file
-* The source drive is not reporting I/O errors
+Do not run **apphost.exe** from <code>obj\</code> or <code>bin\</code>.
 
-If the same file fails repeatedly at the same point, the source file or storage device may be damaged.
+Those folders are for development/build output and are not end-user release folders.
 
-## Output already exists
+## Which ZIP should I use?
 
-If the output CHD already exists, the tool may skip the item to avoid overwriting existing data.
+Use **HakamiqChdTool-v1.1.1-win-x64-self-contained.zip** if you want the easiest setup.
 
-Remove or rename the existing output file only if you are sure it is no longer needed.
+Use **HakamiqChdTool-v1.1.1-win-x64-runtime-required.zip** only if Microsoft .NET 8 Desktop Runtime is already installed.
 
-## Conversion failed
+## Verify file integrity
 
-A failed conversion can be caused by:
+Runtime Required SHA256:
 
-* Unsupported input format
-* Incomplete disc image
-* Storage read/write error
-* Not enough free space
-* Permission problem
-* Damaged source file
-* External conversion tool failure
+**8c867ad9b1e691d0ec6730d473bfe4adeb01bcd6b379e6d6e8ac28425e308b21**
 
-Review the displayed status and logs before retrying.
+Self-contained SHA256:
 
-## Conversion was canceled
+**fed2cc54c98021845e15563075dde06e551584e008a9beea5f7ca7df6cc0ffba**
 
-If the user presses cancel, the item should be treated as canceled, not as a normal failure.
-
-Canceled operations may leave partial output files depending on when the cancellation happened.
-
-## Storage or temperature warning
-
-If the tool shows a storage or temperature warning, review it before continuing.
-
-Large conversions can put sustained load on storage devices.
-
-## PS3 experimental behavior
-
-PS3 support is experimental. If a PS3-related input is rejected, skipped, or classified conservatively, this is intentional safety behavior.
+</div>

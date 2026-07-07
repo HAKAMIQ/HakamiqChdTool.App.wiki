@@ -1,39 +1,57 @@
-Hakamiq CHD Tool is distributed as a Windows x64 desktop application.
+<div dir="ltr" align="left">
 
-## Requirements
+# Installation
 
-* Windows 10 or Windows 11
-* x64 system
-* Local storage with enough free space for source files and CHD output
-* Permission to read the source folder and write to the output folder
+Download one of the release ZIP files from the latest GitHub Release:
 
-## Install
+https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/latest
 
-1. Download the latest release package.
-2. Extract the package to a normal local folder.
-3. Run `HakamiqChdTool.App.exe`.
+## Recommended download
 
-Do not run the application directly from a compressed ZIP archive.
+For most users, use:
 
-## Recommended location
+**HakamiqChdTool-v1.1.1-win-x64-self-contained.zip**
 
-Use a normal folder such as:
+This version is larger, but it does not normally require installing .NET separately.
 
-```text
-C:\Tools\HakamiqChdTool
-```
+## Smaller download
 
-Avoid restricted locations such as:
+**HakamiqChdTool-v1.1.1-win-x64-runtime-required.zip**
 
-```text
-C:\Program Files
-C:\Windows
-```
+This version is smaller, but requires Microsoft .NET 8 Desktop Runtime.
 
-## First run
+If Windows shows "You must install .NET Desktop Runtime to run this application", install Microsoft .NET 8 Desktop Runtime, then run the application again.
 
-On first launch, review the output folder, conversion options, and queue behavior before starting a large batch.
+## How to run
 
-## Notes
+Extract the ZIP file first, then run:
 
-Hakamiq CHD Tool works locally. It does not require cloud conversion or server-side processing.
+**HakamiqChdTool.exe**
+
+Do not run **apphost.exe** from <code>obj\</code> or <code>bin\</code> folders. Those are build artifacts and are not intended for end users.
+
+## Runtime Required package
+
+Package:
+
+**HakamiqChdTool-v1.1.1-win-x64-runtime-required.zip**
+
+SHA256:
+
+**8c867ad9b1e691d0ec6730d473bfe4adeb01bcd6b379e6d6e8ac28425e308b21**
+
+Use this package only if Microsoft .NET 8 Desktop Runtime is already installed on the PC.
+
+## Self-contained package
+
+Package:
+
+**HakamiqChdTool-v1.1.1-win-x64-self-contained.zip**
+
+SHA256:
+
+**fed2cc54c98021845e15563075dde06e551584e008a9beea5f7ca7df6cc0ffba**
+
+Use this package if you want the simplest end-user setup.
+
+</div>

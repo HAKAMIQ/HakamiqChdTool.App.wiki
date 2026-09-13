@@ -1,93 +1,98 @@
-# Release Packaging
+This page explains how Hakamiq CHD Tool end-user release packages are prepared.
 
-This page explains how Hakamiq CHD Tool end-user release packages are prepared and what they are expected to contain.
-
-It describes the downloadable Windows release packages, not the public source repository.
-
-The GitHub repository contains source code, tests, scripts, workflows, documentation, and development assets that are not intended to be shipped directly to end users.
-
-## Release goal
-
-Hakamiq CHD Tool releases are distributed as clean Windows x64 desktop application packages.
-
-A release package should contain only the files required to run, verify, document, or legally distribute the application and its bundled runtime dependencies.
-
-It should not resemble a copy of the development repository.
+The downloadable release package is different from the public source repository. It should contain only files required to run and legally distribute the application.
 
 ## Release packages
 
-A normal release produces two Windows x64 packages:
+Hakamiq CHD Tool provides two Windows x64 packages:
 
 ### Self-contained — Recommended
+
+`HakamiqChdTool-vX.Y.Z-win-x64-self-contained.zip`
 
 Includes the required .NET 10 runtime.
 
 No separate .NET installation is required.
 
-Package naming:
-
-`HakamiqChdTool-vX.Y.Z-win-x64-self-contained.zip`
-
 ### Runtime Required
+
+`HakamiqChdTool-vX.Y.Z-win-x64-runtime-required.zip`
 
 Smaller package.
 
 Requires Microsoft .NET 10 Desktop Runtime x64.
 
-Package naming:
+## Expected contents
 
-`HakamiqChdTool-vX.Y.Z-win-x64-runtime-required.zip`
-
-## Expected release contents
-
-Depending on the deployment mode, an end-user package may contain:
+A release package may include:
 
 - `HakamiqChdTool.exe`
-- Required application assemblies
-- Required .NET runtime files for the Self-contained package
-- Required application resources
-- Localization resources
-- Bundled external tools required by supported workflows
-- Tool licenses and third-party notices
-- Application license
-- Security documentation
-- Release notes
-- Release manifest
-- SBOM and related release documentation where applicable
+- Required application libraries
+- Required runtime files
+- Localization and application resources
+- Approved bundled tools
+- Licenses and third-party notices
+- Release documentation
+- Release manifest and integrity information
 
-The exact file list may vary between releases and deployment modes.
-
-## Bundled tools
-
-Hakamiq CHD Tool may include approved bundled tools required by supported workflows, including components used for CHD, archive, and CSO operations.
-
-Bundled tools are treated as release dependencies and are subject to integrity and release-policy checks.
-
-Unapproved external tools should not appear in the final package.
+The exact contents depend on the deployment type.
 
 ## Files that should not be included
 
-The downloadable end-user package should not contain development-only material such as:
+End-user packages should not contain development-only files such as:
 
 - `.git`
 - `.github`
 - Source `.cs` files
-- Project source folders
 - Test projects
-- CI workflow files
+- CI workflows
 - Build scripts
-- Developer-only scripts
-- Debug symbols unless explicitly intended
+- `bin` or `obj` development output
 - Temporary files
 - Local user settings
-- Repository metadata
-- Unrelated archives
-- Intermediate build output
+- Debug or repository-only artifacts
 
-## Build folders
+## Publishing
 
-Development folders such as:
+Release packages are generated through the controlled release workflow rather than manually assembled from project folders.
 
-```text
-bin
-obj
+The release process validates the source, builds and tests the application, produces both deployment packages, and verifies the final output before publication.
+
+## Release verification
+
+The release workflow includes checks such as:
+
+- Version and release-tag validation
+- Locked dependency restore
+- Build and automated tests
+- SBOM verification
+- Reproducibility checks
+- Package verification
+- Security scanning
+- Build provenance attestation
+
+A required gate failure should stop the release.
+
+## End-user use
+
+Users should:
+
+1. Download the appropriate ZIP.
+2. Extract it to a normal local folder.
+3. Run `HakamiqChdTool.exe`.
+
+Users should not need to clone the repository, install development tools, or run build scripts.
+
+A normal writable location such as:
+
+`C:\Tools\HakamiqChdTool`
+
+is recommended.
+
+## Clean release rule
+
+A valid release should look like a finished desktop application package, not a copy of the developer repository.
+
+Hakamiq CHD Tool · Windows x64 WPF desktop application · Built for safe local CHD workflows.
+
+HAKAMIQ © 2026

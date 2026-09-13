@@ -1,5 +1,3 @@
-# User Guide
-
 This guide explains the normal local workflow for using Hakamiq CHD Tool.
 
 Hakamiq CHD Tool supports converting supported disc images to CHD, verifying existing CHD files, and extracting supported CHD media.

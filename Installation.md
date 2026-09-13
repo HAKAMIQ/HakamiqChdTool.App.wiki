@@ -1,7 +1,4 @@
 <div dir="ltr" align="left">
-
-# Installation
-
 Download one of the release ZIP files from the latest GitHub Release:
 
 https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/latest

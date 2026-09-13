@@ -1,62 +1,134 @@
 # Developer Architecture
 
-This page summarizes the current architecture and development boundaries of Hakamiq CHD Tool.
-
 Hakamiq CHD Tool is a Windows x64 WPF desktop application built with C# and .NET 10.
 
-The application is an orchestration layer around tools such as chdman. Its main value is not implementing CHD encoding itself, but safely coordinating input classification, workflow planning, queue execution, progress, verification, extraction, cleanup, diagnostics, and release packaging.
+The application coordinates safe local workflows for conversion, verification, extraction, input validation, queue execution, and external tools such as chdman.
 
-## Current project direction
+## Current direction
 
-Hakamiq CHD Tool currently targets:
+The project currently targets:
 
 - Windows x64
 - WPF
 - C#
 - .NET 10 LTS
-- Local processing on the user's machine
-- chdman for CHD operations
+- Local processing
 
-The current architecture does not target:
+The current architecture does not target web, cloud conversion, server-side processing, Avalonia, or other operating systems.
 
-- Avalonia
-- Web UI
-- Cloud conversion
-- Server-side conversion
-- Android
-- A C++ rewrite of the WPF application
+## Main layers
 
-Architecture changes should improve safety or maintainability without destabilizing working conversion, verification, extraction, or queue behavior.
+### Views
 
-## Normal workflow
+WPF windows and dialogs are responsible for presentation and user interaction.
 
-A typical operation follows this general flow:
+They should remain lightweight and should not contain conversion, parsing, or queue-processing logic.
 
-1. Add a file or folder.
-2. Classify the input.
-3. Validate source and path safety.
-4. Determine the requested operation.
-5. Plan output and temporary paths.
-6. Prepare any required helper or external-tool step.
-7. Execute the operation.
-8. Track progress, cancellation, and errors.
-9. Validate the expected result.
-10. Perform controlled cleanup.
-11. Report the final queue result.
+### ViewModels
 
-The important architectural responsibility is not only knowing how to run an external tool, but also knowing when the operation must not run.
+ViewModels manage screen state, commands, options, progress, and user-facing workflow state.
 
-## Dependency direction
+They coordinate application behavior without directly implementing low-level file or external-tool operations.
 
-The intended high-level dependency direction is:
+### Core/Input
 
-```text
-Views
-  ↓
-ViewModels
-  ↓
-QueueRun / Core workflows
-  ↓
-Services
-  ↓
-External tools, storage, network, and local state
+`Core/Input` handles top-level input classification and intake safety.
+
+Detection alone does not mean that an input is safe or supported for every operation.
+
+### Core/Queue
+
+`Core/Queue` contains queue state and queue-control rules.
+
+Run, cancel, retry, skip, and result transitions should remain stable unless changed through a dedicated, tested update.
+
+### Core/Workflow
+
+`Core/Workflow` is the current application workflow layer.
+
+It coordinates operation stages such as:
+
+- Input preparation
+- Output planning
+- Conversion
+- Verification
+- Extraction
+- Cleanup
+- Final results
+
+It is not currently treated as a pure domain layer.
+
+### Services
+
+`Services` contains concrete application behavior such as:
+
+- File and path checks
+- Conversion support
+- Verification
+- Extraction
+- Archive handling
+- Storage advisory
+- Redump support
+- External-tool execution
+- Logging and diagnostics
+
+## External tools
+
+Hakamiq CHD Tool uses approved external tools for specific workflows, including:
+
+- chdman
+- 7-Zip
+- CsoKit
+
+External tools are treated as controlled dependencies and should be validated before use.
+
+## Safety boundaries
+
+User-selected files, paths, archive entries, and descriptor references are treated as untrusted input.
+
+The application should reject unsafe or ambiguous input rather than guess.
+
+CHD, CSO, archive, and descriptor workflows use validation before external processing begins.
+
+## Queue results
+
+Operations should end with a clear result such as:
+
+- Success
+- Failed
+- Skipped
+- Canceled
+
+Cancellation is intentionally separate from failure.
+
+## PS3 support
+
+PS3 handling remains experimental.
+
+PS3-specific detection and planning should remain separated from stable general-media workflows.
+
+Detection does not imply full conversion support.
+
+## Release architecture
+
+End-user packages are produced through the controlled release workflow.
+
+Release validation includes build, tests, dependency checks, package verification, security checks, and release-output validation.
+
+Development files, CI files, source folders, and temporary build artifacts should not be included in end-user packages.
+
+## Refactoring principle
+
+Architecture changes should be incremental and test-covered.
+
+Do not reorganize working code only to make the folder structure look cleaner.
+
+Queue behavior, conversion defaults, and safety boundaries should not change as part of unrelated architecture cleanup.
+
+## Design principle
+
+Hakamiq CHD Tool should prefer predictable behavior, explicit boundaries, and safe refusal over risky automatic assumptions.
+
+Hakamiq CHD Tool · Windows x64 WPF desktop application · Built for safe local CHD workflows.
+
+HAKAMIQ © 2026

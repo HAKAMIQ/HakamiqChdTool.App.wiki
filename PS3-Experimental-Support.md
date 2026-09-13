@@ -1,18 +1,10 @@
-# PS3 Experimental Support
+Sony PlayStation 3 support in Hakamiq CHD Tool is experimental.
 
-Sony PlayStation 3 handling in Hakamiq CHD Tool is experimental.
-
-The application can detect some PS3-related inputs and display useful information, but detection does not mean that every PS3 source is suitable for CHD conversion.
-
-## Current status
-
-PS3 support should be treated as inspection, classification, and cautious testing rather than complete conversion support.
-
-The application intentionally avoids assuming that every detected PS3 layout has a safe or valid conversion path.
+The application can detect and inspect some PS3-related inputs, but detection does not mean that conversion is supported.
 
 ## What the application may detect
 
-Hakamiq CHD Tool may recognize PS3-related input such as:
+Hakamiq CHD Tool may recognize:
 
 - PS3 disc folders
 - PS3 ISO or Blu-ray-style ISO evidence
@@ -20,112 +12,59 @@ Hakamiq CHD Tool may recognize PS3-related input such as:
 - `PARAM.SFO`
 - `EBOOT.BIN`
 - `.pkg` files as PS3-related package input
-- Existing `.chd` files for verification or information-oriented handling
+- Existing `.chd` files for supported information or verification workflows
 
-Detection is not the same as full conversion support.
+## PS3 folders
 
-## PS3 folder detection
-
-A PS3 disc folder may be recognized through common PS3 files and directories.
-
-Examples include:
+PS3 disc folders may be identified through common files and directories such as:
 
 - `PS3_GAME`
 - `PS3_DISC.SFB`
 - `PARAM.SFO`
 - `EBOOT.BIN`
 
-The application may refuse or stop when the expected structure is incomplete, unclear, or unsupported.
+Incomplete or unsupported structures may be rejected.
 
-Recognizing a folder as PS3-related does not guarantee that folder-to-CHD conversion is supported.
+Folder detection does not guarantee folder-to-CHD conversion support.
 
-## PS3 ISO detection
+## PS3 ISO
 
-The application may detect PS3 ISO or Blu-ray-style ISO evidence where enough structure is available.
+PS3 ISO handling is conservative.
 
-A detected ISO should not be treated automatically as a valid PS3 conversion source.
+The application may recognize PS3-related ISO evidence, but the selected workflow must still pass normal safety and compatibility checks.
 
-The selected workflow still has to pass the normal safety and compatibility checks.
+Detection alone does not make the ISO a supported conversion source.
 
 ## PKG files
 
-PS3 `.pkg` files are package inputs, not normal disc images.
+PS3 `.pkg` files are package files, not normal disc images.
 
-Hakamiq CHD Tool may identify a `.pkg` file as PS3-related, but it should not be treated as a direct disc-to-CHD conversion source.
+They may be recognized as PS3-related content but are not direct CHD conversion sources.
 
-## Existing CHD files
+## Current limitations
 
-Existing `.chd` files may be used in verification or information-oriented workflows where supported.
+PS3 support does not provide:
 
-This does not imply that every PS3 folder or ISO can be converted safely to CHD.
-
-## What the application does not provide
-
-Current PS3 support does not provide:
-
-- Automatic PS3 update merging
-- Guaranteed folder-to-CHD conversion
+- Guaranteed PS3 conversion
+- Automatic update merging
 - Decryption
-- Keys
-- Firmware
-- Game redistribution
-- Patch redistribution
-- DLC redistribution
-- PKG redistribution
-- A guarantee that a PS3 CHD will work in every emulator
+- Keys or firmware
+- Repair of damaged or incomplete sources
+- Guaranteed emulator compatibility
 
-These limits are intentional.
+These limitations are intentional.
 
 ## Recommended use
 
-Use PS3 handling for:
+PS3 support should currently be treated as:
 
 - Inspection
 - Classification
-- Planning
+- Information
 - Verification where supported
 - Cautious testing
 
-When testing PS3-related workflows, start with a small legal sample when possible.
-
-Do not treat a detected PS3 layout as proof that conversion is the correct next step.
-
-## Expected behavior
-
-For PS3-related input, Hakamiq CHD Tool may:
-
-- Detect PS3-related structure
-- Display information about the input
-- Classify the source
-- Warn that PS3 support is experimental
-- Reject an unsupported action
-- Stop when the workflow cannot be handled safely
-
-A refusal is intentional when the application cannot establish a supported workflow.
-
-## Issue reports
-
-When reporting PS3-related behavior, include:
-
-- Input type
-- Folder layout
-- Selected action
-- Short error text
-- Whether the source is a folder, ISO, PKG, or CHD
-
-Do not upload:
-
-- Copyrighted game content
-- Decrypted game files
-- Keys
-- Firmware
-- Package contents
-
-## Safety principle
-
-PS3 support is intentionally conservative.
-
-If Hakamiq CHD Tool cannot determine a safe and supported operation, it should stop rather than guess.
+If Hakamiq CHD Tool cannot determine a safe and supported PS3 workflow, it should stop rather than guess.
 
 Hakamiq CHD Tool · Windows x64 WPF desktop application · Built for safe local CHD workflows.
 

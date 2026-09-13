@@ -1,33 +1,32 @@
-<div dir="ltr" align="left">
-
 # Hakamiq CHD Tool
 
-Hakamiq CHD Tool is a Windows x64 WPF desktop application for preparing and converting supported disc image formats to CHD using a clean, user-focused workflow.
+Hakamiq CHD Tool is a Windows x64 WPF desktop application for converting supported disc images to CHD, verifying existing CHD files, and extracting supported CHD media using a clean, user-focused workflow.
 
-Current public release: **Hakamiq CHD Tool v1.1.1** for Windows x64 WPF desktop.
+Current public release: **Hakamiq CHD Tool v1.4.0** for Windows x64.
 
 ## Download options
 
 Latest release:
 
-https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/tag/v1.1.1
+https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/latest
 
 Available packages:
 
-- **Runtime Required**: smaller download. Requires Microsoft .NET 8 Desktop Runtime.
-- **Self-contained**: larger download. Includes the required .NET runtime files and is recommended for users who do not want to install .NET separately.
+- **Self-contained:** recommended package. Includes the required .NET 10 runtime and does not require a separate .NET installation.
+- **Runtime Required:** smaller download. Requires Microsoft .NET 10 Desktop Runtime x64.
 
-Users should extract the ZIP file and run **HakamiqChdTool.exe** from the extracted release folder.
+Users should extract the ZIP file and run `HakamiqChdTool.exe` from the extracted release folder.
 
-Do not run files from <code>obj\</code> or <code>bin\</code>. These are build/development folders and are not end-user release folders.
+Do not run files from `obj` or `bin`. These are build/development folders and are not end-user release folders.
 
 ## What this tool focuses on
 
-Hakamiq CHD Tool is designed for safe local conversion, clear queue handling, readable validation results, and professional release packaging.
+Hakamiq CHD Tool is designed for safe local conversion and extraction, clear queue handling, readable validation results, and professional release packaging.
 
 The application focuses on:
 
 - CHD conversion workflow
+- CHD verification and extraction
 - Queue-based processing
 - Output safety checks
 - Cancel and failure separation
@@ -60,21 +59,23 @@ Source files, repository scripts, CI folders, test files, and development artifa
 
 Use this Wiki for:
 
-- User guide
+- User Guide
 - Installation
-- Release notes
-- Known limitations
-- Safety notes
-- Format support notes
+- Release
+- Known Limitations
+- Supported Formats
+- PS3 Experimental Support
 - Troubleshooting
-- Developer architecture notes
+- Release Packaging
+- Developer Notes
+- Developer Architecture
 
 ## Project identity
 
 Hakamiq CHD Tool is part of the HAKAMIQ ecosystem for emulator-focused tools, media preparation, and clean Windows desktop utilities.
 
-Hakamiq CHD Tool · Windows x64 WPF desktop release · Built for safe local CHD workflows.
+---
+
+Hakamiq CHD Tool · Windows x64 WPF desktop application · Built for safe local CHD workflows.
 
 HAKAMIQ © 2026
-
-</div>

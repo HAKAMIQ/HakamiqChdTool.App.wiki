@@ -1,116 +1,162 @@
-This guide explains the basic workflow for using Hakamiq CHD Tool.
+# User Guide
 
-Hakamiq CHD Tool is designed to help users prepare, review, and convert supported disc image inputs to CHD through a clear local workflow.
+This guide explains the normal local workflow for using Hakamiq CHD Tool.
+
+Hakamiq CHD Tool supports converting supported disc images to CHD, verifying existing CHD files, and extracting supported CHD media.
 
 ## Before you start
 
-Make sure the application is extracted to a normal local folder before running it.
+Extract the release ZIP to a normal local folder before running the application.
 
-Do not run the application directly from a ZIP archive.
+Do not run the application:
 
-Use a location such as:
+- Directly from inside the ZIP archive
+- From repository `bin` or `obj` folders
+- From protected Windows folders
 
-```text
-C:\Tools\HakamiqChdTool
-```
+A short writable path such as:
 
-Avoid restricted locations such as:
+`C:\Tools\HakamiqChdTool`
 
-```text
-C:\Program Files
-C:\Windows
-```
+is a good choice.
+
+Start `HakamiqChdTool.exe` from the extracted release folder.
+
+If you use the Runtime Required package, Microsoft .NET 10 Desktop Runtime x64 must be installed.
 
 ## Basic workflow
 
 The normal workflow is:
 
 1. Open Hakamiq CHD Tool.
-2. Add one or more supported source files or folders.
-3. Review the detected items.
-4. Select or confirm the output location.
-5. Review conversion options.
+2. Add a supported source file or folder.
+3. Review the detected input and any safety warnings.
+4. Choose an output folder with enough free space.
+5. Select **Convert**, **Verify**, or **Extract** as appropriate.
 6. Start the queue.
-7. Wait for the conversion process to finish.
-8. Review the final result for each item.
+7. Review the final result for every item.
+
+For the first run, process one file before starting a large batch. This makes it easier to confirm the output location and expected behavior.
 
 ## Adding files
 
-Add only files or folders that belong to a supported disc image workflow.
+Add only files or folders that belong to a supported disc-image workflow.
 
-For multi-file disc images, keep companion files together in the same folder.
+For multi-file disc images, keep descriptor files and their related tracks together.
 
-For example, a CUE/BIN image should keep the `.cue` file and related `.bin` files together.
+For example, with a CUE/BIN image:
+
+- Add the `.cue` file.
+- Keep every referenced `.bin` file beside it.
+- Do not rename or move only part of the disc set.
+
+Hakamiq CHD Tool rejects missing, unsafe, ambiguous, or unsupported references instead of guessing the disc layout.
 
 ## Output folder
 
 Choose an output folder with enough free space.
 
-Avoid writing output files to restricted folders or unstable removable storage unless you are sure the device is healthy.
+Use a stable local drive when possible.
 
-If the output file already exists, the tool may skip the item to avoid overwriting existing data.
+Avoid using:
+
+- Protected Windows folders
+- Nearly full drives
+- Unstable or failing storage
+- Cloud-synced locations for large conversion jobs when possible
+
+An existing destination may be skipped to protect it from accidental replacement.
 
 ## Queue behavior
 
-Hakamiq CHD Tool processes items through a queue.
+Hakamiq CHD Tool processes operations through a queue.
 
-Each item should end with a clear result, such as:
+Each item finishes with a distinct result such as:
 
-* Success
-* Failed
-* Skipped because output already exists
-* Canceled by the user
+- Success
+- Failed
+- Skipped
+- Canceled
 
-Canceled operations should be treated separately from failed conversions.
+Canceled operations are treated separately from failed operations.
 
-## Canceling a conversion
+Always review the final result for every queue item.
 
-If you press cancel, the current operation may stop before completion.
+## Canceling an operation
 
-A canceled operation may leave a partial output file depending on when the cancellation happened.
+If you cancel a running operation, processing may stop before completion.
 
-Review the output folder before retrying the same item.
+Depending on when cancellation occurs, a partial temporary or output file may remain.
 
-## Storage warnings
+Review the destination folder before retrying the same item.
 
-Large conversions can create sustained read and write activity.
+## Verification
 
-If the tool shows a storage or temperature warning, review it carefully before continuing.
+The Verify workflow can be used with supported existing CHD files.
 
-Repeated read errors, slow performance, or failures at the same point may indicate a damaged source file or a storage problem.
+Verification is separate from conversion and extraction and should be selected according to the input and intended operation.
 
-## Redump information
+A detected or readable file is not automatically considered valid. The application performs workflow-specific validation before and during processing.
 
-When available, Redump-related information may help identify disc metadata and verification details.
+## Redump and DAT information
 
-Redump information is informational and should not be treated as a guarantee that every source is valid, complete, or convertible.
+Redump or DAT information is optional and user-provided.
+
+It can help identify or compare disc information, but it does not prove that a damaged, incomplete, or otherwise unsafe source is suitable for conversion.
+
+Verification information should be treated as supporting evidence rather than a substitute for input safety checks.
+
+## Storage and safety warnings
+
+Large operations can create sustained read and write activity.
+
+Review any safety, storage, or validation warning before continuing.
+
+Repeated read errors, unusually slow processing, or failures at the same point may indicate:
+
+- A damaged source file
+- Missing companion files
+- Insufficient free space
+- Storage problems
+- An unsupported disc layout
+
+Do not repeatedly retry a failing source without checking the reported reason.
 
 ## PS3 experimental inputs
 
-Sony PlayStation 3 support is experimental.
+Sony PlayStation 3 support remains experimental.
 
-PS3-related inputs may be analyzed, classified, skipped, or rejected depending on the detected structure and safety checks.
+PS3-related inputs may be detected, analyzed, classified, skipped, or rejected depending on their structure and the applicable safety checks.
 
-Detection does not always mean conversion is supported.
+Recognizing a PS3-related input does not mean that conversion is supported.
 
 ## Common safe practices
 
-Keep source files in a stable local folder.
+- Keep source files in a stable local folder.
+- Keep companion files together.
+- Do not rename only part of a multi-file disc image.
+- Make sure the output drive has enough free space.
+- Avoid processing files from damaged or unstable drives.
+- Review warnings before continuing.
+- Start with one file before processing a large batch.
+- Do not treat format detection as proof that every operation is supported.
 
-Keep companion files together.
+## After a run
 
-Do not rename only part of a multi-file disc image.
+After the queue finishes, review the result of every item.
 
-Make sure the output drive has enough free space.
+If an item fails or is skipped, check the displayed reason before retrying.
 
-Avoid running large conversions from damaged or unstable drives.
+If the same source repeatedly fails at the same point, check:
 
-Review warnings before continuing.
+- The original source file
+- Companion files
+- Available free space
+- Storage health
+- The displayed log
 
-## After conversion
+before attempting the operation again.
 
-After the queue finishes, review the result for each item.
+Hakamiq CHD Tool · Windows x64 WPF desktop application · Built for safe local CHD workflows.
 
-If an item failed or was skipped, check the displayed reason before retrying.
-
-If a source repeatedly fails at the same point, verify the original file and storage device before attempting another conversion.
+HAKAMIQ © 2026

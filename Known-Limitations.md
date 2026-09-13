@@ -1,258 +1,110 @@
-# Known Limitations
+This page summarizes important limitations and intentional safety boundaries in Hakamiq CHD Tool.
 
-This page lists known limitations and intentional safety boundaries in Hakamiq CHD Tool.
-
-Hakamiq CHD Tool is designed to prefer safe refusal, clear warnings, and predictable behavior over risky automatic assumptions.
+Hakamiq CHD Tool prefers safe refusal over guessing when an input or workflow cannot be handled reliably.
 
 ## Detection does not mean full support
 
-A file may be:
+Recognizing a file type does not automatically mean that every operation is supported.
 
-- Convertible
-- Verifiable
-- Extractable
-- Detected only
-- Unsupported
+An input may be convertible, verifiable, extractable, detected only, or unsupported depending on its structure and the selected workflow.
 
-Recognizing an input format does not automatically mean that every operation is valid for that input.
+## Disc layout limitations
 
-The selected Convert, Verify, or Extract workflow must still pass the applicable safety and compatibility checks.
+Some disc images depend on descriptor and companion files.
 
-## Not every file is convertible
+CUE, GDI, TOC, BIN, RAW, and similar inputs may be rejected when:
 
-Some supported or recognized inputs may still be rejected before conversion.
-
-This can happen when:
-
-- The disc layout is unsupported
-- Required companion files are missing
-- The source is damaged or unreadable
+- Required files are missing
 - References are unsafe
-- The requested operation does not match the detected media type
-- The application cannot establish enough evidence for a safe workflow
+- The layout is ambiguous
+- The source is damaged or incomplete
 
-This is intentional behavior.
+Standalone BIN or RAW files are not automatically treated as complete disc images.
 
-## Standalone BIN and RAW files
+## Format limitations
 
-Standalone BIN or RAW files are not blindly treated as complete disc images.
+Some formats have restricted support.
 
-When a CUE or another descriptor exists, use it.
+- NRG is supported only where the current workflow can handle it safely.
+- CDI is not supported by the current workflow.
+- CSO requires successful preparation before CHD processing.
+- Archive inputs must be successfully opened and staged before processing.
 
-Without a descriptor, the application requires enough evidence to select a safe workflow.
+## CHD limitations
 
-If the layout cannot be determined safely, the operation may be refused rather than guessed.
+Existing CHD files can be verified and may be extracted depending on their media type.
 
-## Multi-file disc images
+Typical extraction paths include:
 
-CUE, GDI, TOC, and similar disc layouts may depend on multiple files.
+- CD / GD-ROM → CUE/BIN
+- DVD → ISO
+- Hard disk → IMG
 
-A workflow may fail or be rejected if a required track is:
+Not every CHD type supports every operation.
 
-- Missing
-- Renamed
-- Moved
-- Damaged
-- Referenced through an unsafe path
+## Damaged sources
 
-Keep all related files together.
+Hakamiq CHD Tool is not a data-repair utility.
 
-## CUE safety restrictions
+It cannot guarantee recovery of corrupted images, incomplete disc sets, broken archives, or data affected by failing storage.
 
-CUE files can contain file references.
+## Existing output
 
-Hakamiq CHD Tool blocks references that escape the expected disc folder or otherwise fail safety validation.
+The application may skip an operation when the destination already exists to protect existing data from accidental replacement.
 
-A valid-looking CUE file may therefore still be rejected if its references are unsafe or contradictory.
+## Cancellation
 
-## NRG and CDI
+Canceled operations are kept separate from failures.
 
-NRG is supported only where the current workflow can handle it safely.
+A canceled job may leave partial temporary or output files, so the destination should be reviewed before retrying.
 
-CDI is not supported by the current workflow.
+## Storage information
 
-Detection of either format should not be interpreted as universal conversion support.
+Temperature and storage information may not be available on every drive, controller, interface, or permission level.
 
-## Archive limitations
-
-ZIP, RAR, and 7Z inputs are containers rather than disc formats.
-
-The application must extract or stage a usable candidate before normal processing can begin.
-
-Archives may be rejected when they are:
-
-- Password-protected
-- Damaged
-- Incomplete
-- Unsafe
-- Unsupported
-- Excessively nested
-
-A broken archive should fail before CHD processing starts.
-
-## CSO limitations
-
-CSO input requires a preparation step before entering the normal CHD workflow.
-
-If decompression, size validation, or preparation fails, the operation stops.
-
-The application should not report a successful CHD when CSO preparation has failed.
-
-## Existing CHD files
-
-Existing CHD files are primarily used for verification and supported extraction workflows.
-
-Extraction depends on the CHD media type.
-
-Typical supported output includes:
-
-- CD / GD-ROM CHD → CUE/BIN
-- DVD CHD → ISO
-- Hard disk CHD → IMG
-
-Not every CHD media type is necessarily extractable through every workflow.
-
-Existing CHD files are not automatically re-converted simply because they are added to the queue.
-
-## Damaged source files
-
-Hakamiq CHD Tool is not a general-purpose data-repair utility.
-
-It cannot guarantee recovery of:
-
-- Corrupted ISO files
-- Damaged BIN tracks
-- Broken archives
-- Incomplete disc sets
-- Data lost because of failing storage
-
-Repeated CRC or I/O failures usually indicate a problem with the source file, archive, drive, or storage path.
-
-## Existing output files
-
-If a destination already exists, the application may skip the operation to protect existing data from accidental replacement.
-
-This can apply to converted CHD files and extracted output.
-
-Remove or rename an existing destination only after confirming that it is no longer needed.
-
-## Cancellation behavior
-
-Canceled jobs are treated separately from failed jobs.
-
-Depending on when cancellation occurs, a partial temporary or output file may remain.
-
-Review the destination before retrying the operation.
-
-## Storage and temperature information
-
-Storage-health or temperature information may not be available for every drive, controller, interface, or permission level.
-
-The application may report that temperature information is unavailable or inaccessible instead of inventing a reading.
-
-Long conversions can also place sustained load on storage devices and system resources.
+Unavailable information is reported as unavailable rather than guessed.
 
 ## Processor compatibility
 
-Hakamiq CHD Tool is a Windows x64 application.
+Hakamiq CHD Tool targets Windows x64.
 
-The currently bundled MAME `chdman` tool requires an **x86-64-v2 capable processor**.
+The currently bundled MAME `chdman` requires an x86-64-v2 capable processor.
 
-Older x64 processors that do not provide the required instruction-set level may not be able to run the bundled CHD tool. 
+Older x64 processors may therefore be unable to run the bundled CHD tool.
 
-## External tool limitations
+## External tools
 
-Some workflows depend on bundled components such as:
+Some workflows depend on bundled tools such as:
 
 - chdman
 - 7-Zip
 - CsoKit
 
-Hakamiq CHD Tool cannot provide functionality that the underlying tool or selected media workflow does not support.
+A missing, blocked, modified, or incompatible tool may cause the operation to stop.
 
-A missing, modified, blocked, or incompatible bundled tool may cause the operation to stop.
+## PS3 support
 
-## PS3 experimental support
+Sony PlayStation 3 support remains experimental.
 
-Sony PlayStation 3 handling remains experimental.
+Detection does not guarantee conversion support, decryption, update merging, or emulator compatibility.
 
-PS3-related input may be:
-
-- Detected
-- Inspected
-- Classified
-- Warned
-- Skipped
-- Rejected
-
-depending on its structure and the selected operation.
-
-The application does not guarantee:
-
-- Folder-to-CHD conversion
-- PS3 decryption
-- Automatic update merging
-- Support for encrypted or unknown layouts
-- Compatibility with every emulator
-
-PS3 detection is not proof that conversion is appropriate or supported. 
-
-## PKG files
-
-PS3 `.pkg` files are package inputs rather than normal disc images.
-
-They may be recognized as PS3-related content, but they are not direct disc-to-CHD conversion sources.
-
-## Redump and DAT information
-
-Redump or DAT information is optional and user-provided.
-
-It may assist with disc identification or verification, but it does not prove that a local source is:
-
-- Complete
-- Undamaged
-- Correctly dumped
-- Safe to convert
-
-Metadata does not override input validation.
+PKG files are recognized as PS3-related package files, not direct CHD conversion sources.
 
 ## Emulator compatibility
 
-A successful conversion or extraction does not guarantee that every emulator or third-party application will accept the resulting media.
+A successful conversion or extraction does not guarantee compatibility with every emulator or third-party application.
 
-Compatibility can depend on:
-
-- Emulator support
-- Media type
-- CHD support level
-- Disc layout
-- Emulator configuration
-
-Hakamiq CHD Tool validates its own workflow; it cannot guarantee behavior in every external emulator.
-
-## Network and cloud processing
-
-Hakamiq CHD Tool is designed as a local Windows desktop application.
-
-Cloud conversion, server-side conversion, and remote processing services are not part of the current project direction.
-
-Network or cloud-synced storage may also introduce latency, locking, or availability problems during large operations.
+Compatibility depends on the emulator, media type, disc layout, and supported CHD workflow.
 
 ## Platform scope
 
-Hakamiq CHD Tool currently targets:
+Hakamiq CHD Tool currently targets Windows x64 WPF desktop.
 
-- Windows
-- x64
-- WPF desktop
-
-Web, Linux, macOS, Avalonia, and server-hosted versions are not part of the current project direction.
+Web, Linux, macOS, Avalonia, cloud conversion, and server-side processing are not part of the current project direction.
 
 ## Safety principle
 
-When Hakamiq CHD Tool cannot establish a safe and supported workflow, it should stop, skip, or warn rather than guess.
-
-A refusal is preferable to producing a misleading, incomplete, or damaged result.
+When Hakamiq CHD Tool cannot establish a safe and supported workflow, it should stop rather than guess.
 
 Hakamiq CHD Tool · Windows x64 WPF desktop application · Built for safe local CHD workflows.
 

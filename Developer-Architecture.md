@@ -1,5 +1,3 @@
-# Developer Architecture
-
 Hakamiq CHD Tool is a Windows x64 WPF desktop application built with C# and .NET 10.
 
 The application coordinates safe local workflows for conversion, verification, extraction, input validation, queue execution, and external tools such as chdman.

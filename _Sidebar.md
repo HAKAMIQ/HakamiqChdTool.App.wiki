@@ -1,20 +1,20 @@
-## Hakamiq CHD Tool Wiki
+**[Home](Home)**
 
-* [Home](Home)
-* [Installation](Installation)
+**English**
 
-## User Documentation
+- [Installation](EN-Installation)
+- [Quick Start](EN-Quick-Start)
+- [Settings and tools](EN-Settings)
+- [Troubleshooting](EN-Troubleshooting)
 
-* [User Guide](User-Guide)
-* [Supported Formats](Supported-Formats)
-* [PS3 Experimental Support](PS3-Experimental-Support)
-* [Troubleshooting](Troubleshooting)
+**العربية**
 
-## Release
+- [التثبيت](AR-Installation)
+- [البدء السريع](AR-Quick-Start)
+- [الإعدادات والأدوات](AR-Settings)
+- [حل المشكلات](AR-Troubleshooting)
 
-* [Release Packaging](Release-Packaging)
-* [Known Limitations](Known-Limitations)
+**Links · روابط**
 
-## Developer Notes
-
-* [Developer Architecture](Developer-Architecture)
+- [Latest release · آخر إصدار](https://github.com/HAKAMIQ/HakamiqChdTool.App/releases/latest)
+- [Report an issue · الإبلاغ عن مشكلة](https://github.com/HAKAMIQ/HakamiqChdTool.App/issues)

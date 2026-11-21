@@ -10,15 +10,15 @@ Go to the [latest release](https://github.com/HAKAMIQ/HakamiqChdTool.App/release
 
 | File | Choose it if |
 | --- | --- |
-| `ChdTool-vX.Y.Z-win-x64-self-contained.zip` | **Most people.** Bigger, but includes .NET 10, so there's nothing else to install. |
-| `ChdTool-vX.Y.Z-win-x64-runtime-required.zip` | You already have the Microsoft .NET 10 Desktop Runtime (x64) and want a smaller download. |
+| `HakamiqChdTool-vX.Y.Z-win-x64-self-contained.zip` | **Most people.** Bigger, but includes .NET 10, so there's nothing else to install. |
+| `HakamiqChdTool-vX.Y.Z-win-x64-runtime-required.zip` | You already have the Microsoft .NET 10 Desktop Runtime (x64) and want a smaller download. |
 
 ## 2. Check the file (recommended)
 
 The release page shows a SHA-256 code next to each ZIP. Open PowerShell in your Downloads folder and run (change the name to the file you downloaded):
 
 ```powershell
-Get-FileHash .\ChdTool-v1.5.1-win-x64-self-contained.zip -Algorithm SHA256
+Get-FileHash .\HakamiqChdTool-v2.0.0-win-x64-self-contained.zip -Algorithm SHA256
 ```
 
 If the result matches the code on the release page, you're good. If it doesn't, delete the file and download it again.

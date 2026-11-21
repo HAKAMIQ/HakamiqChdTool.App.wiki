@@ -12,8 +12,8 @@
 
 | الملف | اختاره إذا |
 | --- | --- |
-| `ChdTool-vX.Y.Z-win-x64-self-contained.zip` | **لأغلب الناس.** حجمه أكبر، بس فيه .NET 10، فما تحتاج تثبّت شي ثاني. |
-| `ChdTool-vX.Y.Z-win-x64-runtime-required.zip` | عندك Microsoft .NET 10 Desktop Runtime (x64) مثبّت وتبي تنزيل أصغر. |
+| `HakamiqChdTool-vX.Y.Z-win-x64-self-contained.zip` | **لأغلب الناس.** حجمه أكبر، بس فيه .NET 10، فما تحتاج تثبّت شي ثاني. |
+| `HakamiqChdTool-vX.Y.Z-win-x64-runtime-required.zip` | عندك Microsoft .NET 10 Desktop Runtime (x64) مثبّت وتبي تنزيل أصغر. |
 
 ## 2. تأكد من الملف (يُفضّل)
 
@@ -22,7 +22,7 @@
 </div>
 
 ```powershell
-Get-FileHash .\ChdTool-v1.5.1-win-x64-self-contained.zip -Algorithm SHA256
+Get-FileHash .\HakamiqChdTool-v2.0.0-win-x64-self-contained.zip -Algorithm SHA256
 ```
 
 <div dir="rtl">

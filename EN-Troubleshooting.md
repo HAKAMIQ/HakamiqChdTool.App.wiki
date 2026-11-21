@@ -1,6 +1,6 @@
 # Troubleshooting
 
-[العربية](AR-Troubleshooting) · Previous: [Settings and tools](EN-Settings)
+[العربية](AR-Troubleshooting) · Previous: [Explorer menu, watch folder and command line](EN-Automation)
 
 ## Starting the app
 
@@ -30,9 +30,21 @@ The bundled `chdman` needs a processor with x86-64-v2 support. Very old processo
 
 ### A file says "Skipped"
 
-Usually the result file already exists, so the app didn't overwrite it. Delete or rename the old file if you don't need it, then try again. This comes from **Skip existing output files** in Settings → Files.
+Usually the result file already exists, so the app didn't overwrite it. Delete or rename the old file if you don't need it, then try again. This comes from **Skip existing output files** in Settings → General.
 
-![Settings: Files](https://raw.githubusercontent.com/wiki/HAKAMIQ/HakamiqChdTool.App/img-en-07-settings-files.png)
+![Options: General](https://raw.githubusercontent.com/wiki/HAKAMIQ/HakamiqChdTool.App/img-en-07-options-general.png)
+
+### My Xbox or Xbox 360 ISO says it is not converted
+
+That's on purpose: Xbox emulators don't read CHD. Use **Xbox → Convert Xbox games** instead. See [Xbox and Xbox 360](EN-Xbox).
+
+### My emulator can't open the CHD
+
+Some older emulators and RetroArch cores (for example Beetle PSX) can't read CHDs compressed with zstd. Set **Target emulator** to **RetroArch and older emulators** in Settings → Conversion and convert again. For PS2 and PSP, **PCSX2 and PPSSPP** gives the hunk size those emulators want.
+
+### Recompress kept my original file
+
+That's normal when the new copy saves less than 1%, or didn't pass the check. The row says which. Your original is never changed in that case.
 
 ### Read errors (CRC or I/O)
 
@@ -52,11 +64,25 @@ Conversions need room for temporary files plus the final CHD. Free up space on t
 
 ### I pressed Stop
 
-The job shows as canceled, not failed. A half-written file may be left behind, so check the folder before you try again.
+The job shows as cancelled, not failed. A half-written file may be left behind, so check the folder before you try again.
 
 ### Antivirus blocked something
 
-The app runs bundled tools (`chdman`, 7-Zip, CsoKit). If security software blocks one of them, the job stops. Allow the app's `Tools` folder and try again.
+The app runs bundled tools (`chdman`, 7-Zip, CsoKit, igir, and for Xbox `xdvdfs`, `iso2god`, `zarchive`). If security software blocks one of them, the job stops. Allow the app's `Tools` folder and try again.
+
+## Explorer menu and watch folder
+
+### I don't see CHD Tool when I right-click
+
+- Turn on **Add CHD Tool to the Explorer right-click menu** in Settings → Windows and click **OK**.
+- On Windows 11, click **Show more options** first.
+- If you moved the app folder, start the app once from the new place.
+
+### A file in my watch folder isn't converted
+
+- The app must be open. Watching stops when it closes.
+- Only new files are converted, not files that were already there, and not files in subfolders.
+- The file must be fully copied. Unfinished downloads and hidden files are skipped.
 
 ## What it can't do
 

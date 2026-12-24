@@ -22,7 +22,7 @@
 </div>
 
 ```powershell
-Get-FileHash .\HakamiqChdTool-v2.0.0-win-x64-self-contained.zip -Algorithm SHA256
+Get-FileHash .\HakamiqChdTool-v3.0.0-win-x64-self-contained.zip -Algorithm SHA256
 ```
 
 <div dir="rtl">

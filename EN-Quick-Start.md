@@ -2,7 +2,7 @@
 
 [العربية](AR-Quick-Start) · Previous: [Installation](EN-Installation) · Next: [Settings and tools](EN-Settings)
 
-> The screenshots use a small test disc called "Sample Disc" with no game data.
+> The screenshots use example file names; they are not real games.
 
 ## The main window
 
@@ -35,11 +35,11 @@ For `.cue`, `.gdi`, `.ccd` and `.mds` files: add that file and keep all its trac
 
 **1. Add your file.** Make sure **Convert to CHD** is selected on the left. Then click **Add files** (or **Add folder**), or drag the file onto the window.
 
-![A file added to the queue](https://raw.githubusercontent.com/wiki/HAKAMIQ/HakamiqChdTool.App/img-en-02-queue-added.png)
+![Files in the queue](https://raw.githubusercontent.com/wiki/HAKAMIQ/HakamiqChdTool.App/img-en-02-queue-added.png)
 
 **2. Click Start processing.** When the row says **Completed**, you're done. The CHD is saved next to the original file (unless you chose another folder in Settings). **Open location** takes you there.
 
-![Conversion completed](https://raw.githubusercontent.com/wiki/HAKAMIQ/HakamiqChdTool.App/img-en-03-convert-done.png)
+![The result bar after a run](https://raw.githubusercontent.com/wiki/HAKAMIQ/HakamiqChdTool.App/img-en-03-convert-done.png)
 
 **3. Read the result bar.** After every run, a bar above the queue shows:
 
@@ -68,7 +68,13 @@ Pick **Extract from CHD**, add the `.chd`, and click **Start processing**. The f
 | DVD | `.iso` |
 | Hard disk | `.img` |
 
-![Extract completed](https://raw.githubusercontent.com/wiki/HAKAMIQ/HakamiqChdTool.App/img-en-05-extract-done.png)
+
+## When an option is not obvious
+
+Some options have a small circled **!** beside them. Click it and a short explanation
+opens next to the option; press Esc or click outside to close it. It is only there where
+the name alone does not tell you what the option does, when to use it, and whether it
+touches your files.
 
 ## When done: sleep or shut down
 

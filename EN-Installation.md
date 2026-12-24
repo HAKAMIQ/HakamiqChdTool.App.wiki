@@ -18,7 +18,7 @@ Go to the [latest release](https://github.com/HAKAMIQ/HakamiqChdTool.App/release
 The release page shows a SHA-256 code next to each ZIP. Open PowerShell in your Downloads folder and run (change the name to the file you downloaded):
 
 ```powershell
-Get-FileHash .\HakamiqChdTool-v2.0.0-win-x64-self-contained.zip -Algorithm SHA256
+Get-FileHash .\HakamiqChdTool-v3.0.0-win-x64-self-contained.zip -Algorithm SHA256
 ```
 
 If the result matches the code on the release page, you're good. If it doesn't, delete the file and download it again.

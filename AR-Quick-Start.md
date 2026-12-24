@@ -4,7 +4,7 @@
 
 [English](EN-Quick-Start) · السابق: [التثبيت](AR-Installation) · التالي: [الإعدادات والأدوات](AR-Settings)
 
-> الصور مأخوذة من قرص تجريبي صغير اسمه "Sample Disc" ما فيه أي لعبة.
+> أسماء الملفات في الصور أمثلة، مو ألعاب حقيقية.
 
 ## النافذة الرئيسية
 
@@ -37,11 +37,11 @@
 
 **1. أضف ملفك.** تأكد إن **تحويل إلى CHD** مختار من الجنب، بعدها اضغط **إضافة ملفات** (أو **إضافة مجلد**)، أو اسحب الملف على النافذة على طول.
 
-![ملف مضاف للقائمة](https://raw.githubusercontent.com/wiki/HAKAMIQ/HakamiqChdTool.App/img-ar-02-queue-added.png)
+![ملفات في القائمة](https://raw.githubusercontent.com/wiki/HAKAMIQ/HakamiqChdTool.App/img-ar-02-queue-added.png)
 
 **2. اضغط بدء المعالجة.** لما يطلع في السطر **مكتمل** يعني خلصت. ملف CHD ينحفظ جنب الملف الأصلي (إلا إذا اخترت مجلد ثاني من الإعدادات)، و**فتح المسار** يوديك له.
 
-![اكتمل التحويل](https://raw.githubusercontent.com/wiki/HAKAMIQ/HakamiqChdTool.App/img-ar-03-convert-done.png)
+![شريط النتيجة بعد التشغيل](https://raw.githubusercontent.com/wiki/HAKAMIQ/HakamiqChdTool.App/img-ar-03-convert-done.png)
 
 **3. شوف شريط النتيجة.** بعد كل تشغيل يطلع شريط فوق القائمة يعرض:
 
@@ -70,7 +70,12 @@
 | DVD | `.iso` |
 | هارديسك | `.img` |
 
-![اكتمل الاستخراج](https://raw.githubusercontent.com/wiki/HAKAMIQ/HakamiqChdTool.App/img-ar-05-extract-done.png)
+
+## لما يكون الخيار مو واضح
+
+بعض الخيارات جنبها علامة **!** داخل دائرة. اضغطها يطلع لك شرح قصير جنب الخيار، و Esc أو
+ضغطة برّا تسكّره. وما تلقاها إلا عند الخيارات اللي اسمها ما يكفي ليقول لك وش تسوي، ومتى
+تستخدمها، وهل تأثّر على ملفاتك.
 
 ## بعد الانتهاء: سكون أو إيقاف التشغيل
 
